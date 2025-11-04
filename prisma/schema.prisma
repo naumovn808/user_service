@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Модель пользователя
+model User {
+  id        String   @id @default(uuid())
+  fio       String 
+  dob       DateTime @map("date_of_birth") 
+  email     String   @unique
+  password  String 
+  role      UserRole @default(USER)
+  status    Status   @default(ACTIVE)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  token Token?
+}
+
+// Модель для хранения Refresh токенов
+model Token {
+  id           String @id @default(uuid())
+  refreshToken String @db.Text 
+  userId       String @unique
+  user         User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// Роли
+enum UserRole {
+  USER
+  ADMIN
+}
+
+// Статус
+enum Status {
+  ACTIVE
+  BLOCKED
+}

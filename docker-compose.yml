@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: mysql:8.0 
+    container_name: user-service-db
+    restart: always
+    environment:
+
+      MYSQL_ROOT_PASSWORD: 'strong_password' #
+
+      MYSQL_DATABASE: 'user_service'     
+    ports:
+      - '3306:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
+    driver: local
